@@ -1,0 +1,187 @@
+/* Color palette (from provided screenshot) */
+:root{
+	--color-brand-blue: #2563EB; /* primary / table header */
+	--color-brand-gold: #F59E0B; /* brand accent */
+	--color-bg: #F3F4F6; /* page background */
+	--color-sent: #16A34A; /* green */
+	--color-missing: #EF4444; /* red */
+	--color-future: #E5E7EB; /* light gray */
+	--color-muted: #6B7280; /* muted text */
+	--color-header-text: #0f172a; /* dark header text */
+}
+
+/* Brand title (text-based logo) */
+.brand-title { font-weight: 700; font-family: 'Inter', sans-serif; letter-spacing: 0.6px; }
+.brand-title .brand-asa { color: var(--color-brand-blue); margin-right:6px; }
+.brand-title .brand-branca { color: var(--color-brand-gold); }
+
+body{font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--color-bg)}
+/* Cards and board */
+.board { border-radius: 12px; border: 1px solid rgba(15,23,42,0.06); background: white; overflow: hidden; }
+.card { border-radius:12px; box-shadow: 0 6px 18px rgba(15,23,42,0.04); }
+
+/* Table header with brand blue */
+.table thead th { font-weight: 600; color: white; background: var(--color-brand-blue); border-color: transparent; }
+.table tbody td { vertical-align: middle; background: white }
+.table thead th:first-child { background: var(--color-brand-blue); color: #fff; }
+
+/* Make the entire header row (including first cell) visually unified */
+.table-responsive.sticky-table thead th { background: var(--color-brand-blue); color: #fff; }
+
+/* Table row separators */
+.table { border-collapse: separate; border-spacing: 0; }
+.table tbody tr { border-bottom: 1px solid rgba(15,23,42,0.04); }
+
+/* small screens: scroll horizontally */
+.table-responsive { overflow-x: auto; position: relative; }
+
+/* Small blue corner behind scrollbar to preserve rounded header when scrollbar is present */
+.table-responsive::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: var(--scrollbar-width, 20px); /* covers actual scrollbar width when available */
+	height: var(--header-height, 56px); /* uses computed header height */
+	background: var(--color-brand-blue);
+	border-top-right-radius: 12px;
+	pointer-events: none;
+	z-index: 5;
+}
+
+/* Drag to scroll: visual cursor and selection behavior */
+.table-responsive.dragging, .table-responsive.dragging * { cursor: grabbing !important; }
+.table-responsive { -webkit-user-select: auto; -moz-user-select: auto; -ms-user-select: auto; user-select: auto; }
+.table-responsive.dragging { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; }
+
+/* Make table header sticky and first column sticky on vertical/horizontal scroll */
+
+.table-responsive.sticky-table { overflow: auto; max-height: 75vh; }
+
+/* Sticky header (all th) */
+.table-responsive.sticky-table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	border-bottom: 1px solid #e6edf3;
+}
+
+/* Sticky first header cell + left positioning */
+.table-responsive.sticky-table thead th:first-child {
+	left: 0;
+	z-index: 6; /* highest so header cell stays above both body and other headers when overlapping */
+	/* make the supplier header column smaller */
+	width: 200px;
+	max-width: 220px;
+	min-width: 140px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* round the top-right corner of the header row as well */
+.table-responsive.sticky-table thead th:last-child {
+	border-top-right-radius: 12px;
+}
+
+/* Round the top-left corner of the header to match the board radius */
+.table-responsive.sticky-table thead th:first-child {
+	border-top-left-radius: 12px;
+}
+
+/* Sticky first column (Fornecedor) in tbody */
+.table-responsive.sticky-table tbody td:first-child {
+	position: sticky;
+	left: 0;
+	z-index: 4; /* above regular cells but below the first header */
+	background: white;
+	border-right: 1px solid #e6edf3;
+	/* visual separation */
+	box-shadow: 4px 0 6px -4px rgba(15,23,42,0.06);
+	transition: box-shadow .12s ease;
+	/* supplier column width: keep small & consistent with header */
+	width: 200px;
+	max-width: 220px;
+	min-width: 140px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Ensure day headers remain visible with white text on blue */
+.table thead th:not(:first-child),
+.table-responsive.sticky-table thead th:not(:first-child) { color: #fff; background: var(--color-brand-blue); }
+
+/* Reduce supplier cell padding slightly */
+.table thead th:first-child, .table tbody td:first-child {
+	padding-left: 12px;
+	padding-right: 10px;
+}
+
+/* Make status circles slightly larger for readability */
+.status-circle, .circle-dot, .status-dot {
+	width: 16px !important;
+	height: 16px !important;
+	border-radius: 50% !important;
+	display: inline-block;
+}
+
+@media(min-width:1200px){
+	.table-responsive.sticky-table { max-height: 80vh; }
+}
+
+/* Ensure tooltip arrow positioned correctly when using fixed positioning */
+.tooltip-custom::after { content: ''; position: absolute; left: auto; right: 100%; top: 50%; transform: translateY(-50%); border:6px solid transparent; border-left-color: #0f172a }
+
+/* Tooltip-like hover for circle */
+.table tbody td div[title] { cursor: default }
+
+/* Month picker popover */
+.month-popover{ width:260px; border-radius:10px; overflow:hidden }
+.month-popover .month-btn{ padding:10px 8px; border-radius:8px; border: 1px solid rgba(15,23,42,0.06); background: white }
+.month-popover .month-btn.btn-primary{ background:var(--color-brand-blue); color:white; border-color: var(--color-brand-blue) }
+.month-popover .month-btn.btn-light{ background:#fff; color:var(--color-header-text); border:1px solid rgba(15,23,42,0.06) }
+.month-picker-wrapper .btn{ border-radius:10px; padding:8px 12px }
+
+/* Rounded inputs and buttons */
+.form-control, .form-select { border-radius:10px; border: 1px solid rgba(15,23,42,0.06); }
+.btn { border-radius: 10px; }
+
+/* Popovers */
+.month-popover, .circle-dropdown { box-shadow: 0 10px 30px rgba(15,23,42,0.12); }
+
+/* Primary button theme to brand */
+.btn-primary {
+	background: var(--color-brand-blue) !important;
+	border-color: var(--color-brand-blue) !important;
+	color: #fff !important;
+}
+.btn-primary:hover, .btn-primary:focus {
+	background: #1f52c9 !important;
+	border-color: #1f52c9 !important;
+}
+.btn-outline-primary {
+	color: var(--color-brand-blue) !important;
+	border-color: var(--color-brand-blue) !important;
+}
+.btn-outline-primary:hover, .btn-outline-primary:focus {
+	background: rgba(37,99,235,0.08) !important;
+}
+
+/* table header padding and shape */
+.table thead th { padding: 10px 12px; }
+.table thead th:first-child { padding-left: 18px; }
+
+/* make the sticky first column visually separated */
+.table-responsive.sticky-table tbody td:first-child,
+.table-responsive.sticky-table thead th:first-child {
+	box-shadow: 4px 0 10px -6px rgba(15,23,42,0.06);
+}
+
+.month-picker-wrapper{ overflow: visible !important; z-index: 2000 }
+
+/* tooltip custom for status circle */
+.circle-tooltip-wrapper { position: relative; display: inline-block }
+.circle-tooltip-wrapper .status-circle { transition: transform .12s ease }
+.circle-tooltip-wrapper:hover .status-circle { transform: scale(1.08) }
+.tooltip-custom { background: var(--color-header-text); color: white; padding:10px 12px; border-radius:8px; font-size:13px; box-shadow:0 10px 30px rgba(2,6,23,0.15); white-space:nowrap; pointer-events:none }
+.tooltip-custom::after { content: ''; position: absolute; left: -6px; top: 50%; transform: translateY(-50%); border:6px solid transparent; border-right-color: var(--color-header-text) }
